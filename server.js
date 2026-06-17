@@ -61,6 +61,14 @@ seedDatabase();
 // Express configuration
 app.use(express.json());
 app.use(cookieParser());
+
+// Bypass Localtunnel interstitial page for all responses
+// This sets the required header so visitors skip the IP-address prompt
+app.use((req, res, next) => {
+  res.setHeader('Bypass-Tunnel-Reminder', 'true');
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Middlewares
